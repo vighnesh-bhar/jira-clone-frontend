@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-strong: var(--foreground-strong);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+
+  --color-code-bg: var(--code-bg);
+
+  /* Typography */
+  --font-family-sans: var(--font-sans);
+  --font-family-heading: var(--font-heading);
+  --font-family-mono: var(--font-mono);
+
+  /* Shadows */
+  --shadow-card: var(--shadow-card);
+}
+
+/* =========================================
+   Light Theme
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --background: #f1edfa;
+  --card: #ebe4ff;
+  --sidebar: #331c5c;
+  --code-bg: #ede7fb;
+
+  /* Text */
+  --foreground: #4b4260;
+  --foreground-muted: #9991ae;
+  --foreground-strong: #1f1732;
+
+  /* Interactive */
+  --primary: #7e5ab6;
+  --primary-hover: #6d49a6;
+  --primary-foreground: #ffffff;
+
+  /* Structure */
+  --border: #d3caea;
+  --input: #ebe4ff;
+  --ring: #7e5ab6;
+
+  /* Typography */
+  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-heading: system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* Shadows */
+  --shadow-card:
+    rgba(0, 0, 0, 0.08) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.04) 0 4px 6px -2px;
+
+  /* Global Typography */
+  font: 18px/145% var(--font-sans);
+  letter-spacing: 0.18px;
+
+  color: var(--foreground);
+  background: var(--background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   Dark Theme
+========================================= */
+
+.dark {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --background: #181224;
+  --card: #221b31;
+  --sidebar: #120d1c;
+  --code-bg: #221c30;
+
+  /* Text */
+  --foreground: #d4d0dd;
+  --foreground-muted: #9f97b1;
+  --foreground-strong: #f3efff;
+
+  /* Interactive */
+  --primary: #9b7bd1;
+  --primary-hover: #b293e3;
+  --primary-foreground: #ffffff;
+
+  /* Structure */
+  --border: #3a3050;
+  --input: #221b31;
+  --ring: #9b7bd1;
+
+  /* Shadows */
+  --shadow-card:
+    rgba(0, 0, 0, 0.35) 0 10px 15px -3px,
+    rgba(0, 0, 0, 0.2) 0 4px 6px -2px;
+}
+
+/* =========================================
+   Responsive Typography
+========================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   Base Layout
+========================================= */
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+
+  border-inline: 1px solid var(--border);
+}
+
+/* =========================================
+   Typography
+========================================= */
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: var(--foreground-strong);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   Code Styling
+========================================= */
+
+code,
+.counter {
+  font-family: var(--font-mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--foreground-strong);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+
+  padding: 4px 8px;
+
+  background: var(--code-bg);
+}
+
+/* =========================================
+   Social Icons
+========================================= */
+
+#social .button-icon {
+  filter: invert(1) brightness(2);
+}
